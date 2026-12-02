@@ -117,24 +117,14 @@ function renderDay(){
     '<div class="links"><a href="'+d.listen.url+'" target="_blank">打开听力合集 →</a><a href="'+d.listen.key_url+'" target="_blank">答案速查 →</a></div>'+
     '<label class="chk"><input type="checkbox" data-chk="listen"> 今日听力已完成（含精听）</label></div>';
 
-  html+='<div class="task"><h3>③ 选词填空 <span class="mins">10 min</span></h3>'+
-    '<div class="hint" style="color:#c0392b">⚠️ 下面这一块是<b>自制扫描训练</b>（用本库真题「仔细阅读」段落挖空生成，不是真题选词填空，材料你可能读过）。<b>真题选词填空请点右链接</b>，先做真题，再做下面的自制练习。</div>'+
-    '<div class="links"><a href="'+d.real_cloze+'" target="_blank">真题选词填空（原文+15选项+答案）→</a></div>'+
-    '<div class="hint">'+esc(d.cloze.source)+' · 先标选项词性，再按语法位置填；不超过 10 分钟。</div>'+
-    '<div class="cloze" id="cloze-text"></div>'+
-    '<div class="opts" id="cloze-opts"></div>'+
-    '<div class="btns"><button class="primary" id="btn-cloze-check">对答案</button><button class="ghost" id="btn-cloze-clear">重做</button></div>'+
-    '<div class="result" id="cloze-result"></div>'+
+  html+='<div class="task"><h3>③ 选词填空（真题） <span class="mins">10 min</span></h3>'+
+    '<div class="hint">打开下面链接，用<b>真题原文 + 15 选项</b>做。方法：① 先标 15 个选项词性；② 读首句/段首定主题；③ 按语法位置填；④ 优先固定搭配；⑤ 不超过 10 分钟。</div>'+
+    '<div class="links"><a href="'+d.real_cloze+'" target="_blank">真题选词填空（2025年6月第一套）→</a></div>'+
     '<label class="chk"><input type="checkbox" data-chk="cloze"> 选词填空已完成</label></div>';
 
-  html+='<div class="task"><h3>④ 信息匹配 <span class="mins">15 min</span></h3>'+
-    '<div class="hint" style="color:#c0392b">⚠️ 下面这一块也是<b>自制扫描训练</b>（题干是原文原句，不是真题的抽象转述）。<b>真题信息匹配请先点右链接练</b>。</div>'+
-    '<div class="links"><a href="'+d.real_match+'" target="_blank">真题信息匹配（原文+答案+解析）→</a></div>'+
-    '<div class="hint">段落 A–'+String.fromCharCode(64+d.matching.paragraphs.length)+' · 先读题干圈锚词（专名/数字/大写/极端词），再扫段落首尾句。</div>'+
-    '<div class="paras" id="match-paras"></div>'+
-    '<ul class="statements" id="match-statements"></ul>'+
-    '<div class="btns"><button class="primary" id="btn-match-check">对答案</button><button class="ghost" id="btn-match-clear">重做</button></div>'+
-    '<div class="result" id="match-result"></div>'+
+  html+='<div class="task"><h3>④ 信息匹配（真题） <span class="mins">15 min</span></h3>'+
+    '<div class="hint">打开下面链接，用<b>真题长文 + 10 个题干</b>做。方法：① 先读 10 个题干，圈专名/数字/大写/极端词；② 扫段落首尾句，找同义替换（题干往往不是原句）；③ 先易后难；④ 12–15 分钟。</div>'+
+    '<div class="links"><a href="'+d.real_match+'" target="_blank">真题信息匹配（2025年6月第一套）→</a></div>'+
     '<label class="chk"><input type="checkbox" data-chk="matching"> 信息匹配已完成</label></div>';
 
   if(d.mock){
@@ -267,8 +257,7 @@ function bindTimer(d, task, boxId, totalSec, timerId){
 }
 
 function bindDay(d){
-  renderCloze(d);
-  renderMatch(d);
+  /* 自制选词/匹配已移除，改为真题链接 */
   var texts={'writing':'writing-box','translation':'translation-box'};
   Object.keys(texts).forEach(function(k){
     var box=document.getElementById(texts[k]); if(!box) return;
