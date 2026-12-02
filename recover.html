@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>12-02 标记恢复</title>
+<style>body{font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#f7f5ef;color:#1f2328;padding:24px;max-width:720px;margin:0 auto}
+.card{background:#fff;border:1px solid #e7e3da;border-radius:12px;padding:18px 20px;margin-bottom:14px}
+h1{font-size:19px;margin:0 0 10px}.ok{color:#1a7f5a;font-weight:700}.bad{color:#c0392b;font-weight:700}
+a.btn{display:inline-block;margin-top:10px;background:#1a7f5a;color:#fff;text-decoration:none;padding:9px 16px;border-radius:9px}
+pre{white-space:pre-wrap;font-size:12.5px;background:#faf8f2;padding:8px;border-radius:6px;max-height:180px;overflow:auto}</style>
+</head>
+<body>
+<h1>精读库 · 2026-12-02 标记恢复</h1>
+<div class="card" id="out">正在恢复…</div>
+<div class="card" id="detail" style="display:none"><div style="font-size:13px;color:#6b6560;margin-bottom:6px">恢复内容预览：</div><pre id="pre"></pre></div>
+<script>
+var RECOVER = {
+ "answers": {"2026-12-02": {"Q46": "D", "Q47": "A", "Q48": "A", "Q49": "B", "Q50": "A"}},
+ "marks": {"2026-12-02": [
+  {"id": "r01", "type": "w", "level": 1, "quote": "eagerness", "p": 1, "g": 2, "note": ""},
+  {"id": "r02", "type": "w", "level": 1, "quote": "harm", "p": 1, "g": 6, "note": ""},
+  {"id": "r03", "type": "w", "level": 1, "quote": "collective", "p": 1, "g": 7, "note": ""},
+  {"id": "r04", "type": "w", "level": 1, "quote": "commend", "p": 2, "g": 10, "note": ""},
+  {"id": "r05", "type": "w", "level": 2, "quote": "turmoil", "p": 1, "g": 3, "note": ""},
+  {"id": "r06", "type": "w", "level": 2, "quote": "complacent", "p": 2, "g": 14, "note": ""},
+  {"id": "r07", "type": "w", "level": 2, "quote": "self-proclaimed", "p": 4, "g": 26, "note": ""},
+  {"id": "r08", "type": "w", "level": 3, "quote": "confide", "p": 1, "g": 1, "note": ""},
+  {"id": "r09", "type": "w", "level": 3, "quote": "elevates", "p": 1, "g": 7, "note": ""},
+  {"id": "r10", "type": "w", "level": 3, "quote": "sentiment", "p": 2, "g": 12, "note": ""},
+  {"id": "r11", "type": "w", "level": 3, "quote": "preached", "p": 2, "g": 13, "note": ""},
+  {"id": "r12", "type": "w", "level": 3, "quote": "inevitable", "p": 2, "g": 14, "note": ""},
+  {"id": "r13", "type": "w", "level": 3, "quote": "anchors", "p": 4, "g": 22, "note": ""},
+  {"id": "r14", "type": "w", "level": 3, "quote": "whirlwind", "p": 3, "g": 19, "note": ""},
+  {"id": "r15", "type": "w", "level": 3, "quote": "tangibly", "p": 3, "g": 20, "note": ""},
+  {"id": "r16", "type": "c", "level": "c", "quote": "shrug off", "p": 1, "g": 4, "note": ""}
+ ]},
+ "times": {"2026-12-02": 0},
+ "completed": {"2026-12-02": true}
+};
+var LSKEY='jingdu-library-v1';
+(function(){
+  var out=document.getElementById('out');
+  try{
+    var st=null, raw=localStorage.getItem(LSKEY);
+    if(raw){ try{ st=JSON.parse(raw); }catch(e){ st=null; } }
+    if(!st) st={answers:{},marks:{},times:{},reveal:{},wordStatus:{},completed:{},tests:{},testDraft:null,last:'',view:'article',tab:'reading'};
+    ['answers','marks','times','reveal','wordStatus','completed','tests'].forEach(function(k){ if(!st[k]||typeof st[k]!=='object') st[k]={}; });
+    var added=0;
+    Object.keys(RECOVER.marks).forEach(function(d){
+      st.marks[d]=st.marks[d]||[];
+      var ids={}; st.marks[d].forEach(function(m){ ids[m.id]=1; });
+      RECOVER.marks[d].forEach(function(m){ if(!ids[m.id]){ st.marks[d].push(m); added++; } });
+    });
+    Object.keys(RECOVER.answers).forEach(function(d){
+      st.answers[d]=st.answers[d]||{};
+      Object.keys(RECOVER.answers[d]).forEach(function(q){ st.answers[d][q]=RECOVER.answers[d][q]; });
+    });
+    Object.keys(RECOVER.times||{}).forEach(function(d){ if(st.times[d]===undefined) st.times[d]=RECOVER.times[d]; });
+    Object.keys(RECOVER.completed||{}).forEach(function(d){ st.completed[d]=RECOVER.completed[d]; });
+    st.last='2026-12-02';
+    localStorage.setItem(LSKEY, JSON.stringify(st));
+    var before='';
+    try{ before = raw ? ('（原有标记文章：'+Object.keys(JSON.parse(raw).marks||{}).length+' 篇）') : '（原本没有数据）'; }catch(e){}
+    out.innerHTML='<div class="ok">✅ 恢复成功：新增 12-02 标记 '+added+' 条</div>'+
+      '<div style="font-size:13px;color:#6b6560;margin-top:6px">'+before+' · 答案 5 个已写入（Q46-D / Q47-A / Q48-A / Q49-B / Q50-A）。</div>'+
+      '<div style="margin-top:6px;font-size:13px">如果页面显示"原本没有数据"，说明你当前浏览器里还没有旧标记——请回到你原本用来做标记的那个浏览器/标签页再操作。</div>'+
+      '<a class="btn" href="./">返回精读库（刷新后查看 12-02）</a>';
+    var d=document.getElementById('detail'); d.style.display='block';
+    document.getElementById('pre').textContent=JSON.stringify({marks_added:added},null,1);
+  }catch(e){
+    out.innerHTML='<div class="bad">❌ 恢复失败：'+e+'</div>';
+  }
+})();
+</script>
+</body>
+</html>
